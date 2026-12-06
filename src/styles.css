@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import './fonts.css';
+
+@theme {
+  --font-sans: 'Baloo Da 2', 'Noto Sans Bengali', system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-strong: 1.125rem;
+  --text-strong--line-height: 1.45;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.35;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.35;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.35;
+  --text-big: 4rem;
+  --text-big--line-height: 1.1;
+
+  --radius-*: initial;
+  --radius-track: 2px;
+  --radius-bar: 4px;
+  --radius-label: 6px;
+  --radius-chip: 8px;
+  --radius-control: 10px;
+  --radius-panel: 12px;
+  --radius-ticket: 14px;
+  --radius-device: 24px;
+}
+
+@layer base {
+  html {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .on-primary :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
+  }
+
+  dialog::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+}
+
+@utility bg-strong {
+  background-image: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-dark));
+}
+
+@utility bg-side {
+  background-image: linear-gradient(160deg, var(--color-primary-light), var(--color-primary-dark));
+}
+
+@utility bg-card {
+  background-image: linear-gradient(135deg, var(--color-card-from), var(--color-card-to));
+}
+
+@utility press {
+  transition:
+    transform 100ms ease-out,
+    filter 120ms ease-out;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.96);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+@utility wash {
+  transition: background-color 120ms ease-out;
+
+  &:hover {
+    background-color: var(--color-tint);
+  }
+}
+
+@utility glow {
+  transition: background-color 120ms ease-out;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-primary-deep) 60%, transparent);
+  }
+}
+
+@utility lift {
+  transition:
+    transform 160ms ease-out,
+    box-shadow 160ms ease-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+}
+
+@utility enter {
+  animation: enter 160ms ease-out;
+}
+
+@utility enter-late {
+  animation: enter 200ms 70ms ease-out backwards;
+}
+
+@utility enter-later {
+  animation: enter 200ms 140ms ease-out backwards;
+}
+
+@utility slide-in {
+  animation: slide-in 200ms ease-out;
+}
+
+@utility pop {
+  animation: pop 160ms ease-out;
+}
+
+@utility grow-up {
+  transform-origin: bottom;
+  animation: grow-up 420ms ease-out backwards;
+}
+
+@utility grow-across {
+  transform-origin: left;
+  transition: transform 300ms ease-out;
+  animation: grow-across 420ms ease-out backwards;
+}
+
+@utility breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes grow-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
